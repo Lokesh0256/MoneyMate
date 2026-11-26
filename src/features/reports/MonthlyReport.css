@@ -1,0 +1,119 @@
+
+/* Monthly Financial Report */
+.monthly-report {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+/* Month and Year Filters */
+.monthly-report .report-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 500px;
+  margin: 24px 0;
+}
+
+.monthly-report .report-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monthly-report .report-filters label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #536176;
+}
+
+.monthly-report .report-filters select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e1e7e3;
+  border-radius: 9px;
+  background: #fff;
+  color: #202b28;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.monthly-report .report-filters select:focus {
+  border-color: #187c57;
+}
+
+/* Monthly Summary Cards */
+.monthly-report .report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.monthly-report .report-card {
+  padding: 20px;
+  border: 1px solid #e9eee9;
+  border-radius: 12px;
+  background: #f9fbf9;
+}
+
+.monthly-report .report-card span {
+  color: #65736c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.monthly-report .report-card h3 {
+  margin: 12px 0 0;
+  color: #202b28;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Export Button */
+.monthly-report .export-button {
+  margin-top: 20px;
+}
+
+/* Transaction Count */
+.monthly-report .report-count {
+  margin-top: 20px;
+  color: #7b8981;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+  .monthly-report .report-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-report .report-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-report {
+    padding: 18px;
+  }
+}
+.export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #187c57;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.export-button:hover {
+  background: #126544;
+}

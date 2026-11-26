@@ -1,0 +1,150 @@
+
+/* Transaction Form Panel */
+.form-panel {
+  background: white;
+  border: 1px solid #e8ede9;
+  border-radius: 15px;
+  padding: 25px;
+  min-width: 0;
+}
+
+.form-panel .panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.form-panel .panel-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.form-panel .panel-heading p {
+  color: #929b95;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+.form-panel .panel-symbol {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 10px;
+  background: #edf6ef;
+  color: #187c57;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+/* Form Labels and Inputs */
+.form-panel form label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #606d64;
+}
+
+.form-panel form input,
+.form-panel form select,
+.form-panel form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e3e9e4;
+  background: #fcfdfc;
+  border-radius: 8px;
+  padding: 11px 12px;
+  color: #28362e;
+  outline: none;
+  font-size: 12px;
+}
+
+.form-panel form input:focus,
+.form-panel form select:focus,
+.form-panel form textarea:focus {
+  border-color: #25865c;
+  box-shadow: 0 0 0 3px #e8f4ec;
+}
+
+.form-panel form input::placeholder,
+.form-panel form textarea::placeholder {
+  color: #adb6af;
+}
+
+.form-panel form textarea {
+  resize: vertical;
+}
+
+/* Income and Expense Switch */
+.form-panel .type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.form-panel .type-switch button {
+  border: 1px solid #e5eae6;
+  border-radius: 8px;
+  padding: 10px 5px;
+  background: #fff;
+  color: #79847d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-panel .type-switch button.selected.expense-selected {
+  background: #fff0ed;
+  border-color: #f4d1c9;
+  color: #c05d4d;
+}
+
+.form-panel .type-switch button.selected.income-selected {
+  background: #eaf6ed;
+  border-color: #cce8d2;
+  color: #168253;
+}
+
+/* Amount and Category Row */
+.form-panel .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Submit Button */
+.form-panel .submit-button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  margin-top: 20px;
+  background: #187c57;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.form-panel .submit-button:hover {
+  background: #126544;
+}
+
+/* Cancel Edit Button */
+.form-panel .refresh-button {
+  width: 100%;
+  height: auto;
+  padding: 11px;
+  margin-top: 10px;
+  border: 1px solid #dce9df;
+  border-radius: 9px;
+  background: #edf6ef;
+  color: #187c57;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
