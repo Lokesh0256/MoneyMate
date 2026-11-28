@@ -1,15 +1,29 @@
 
 const API_URL = "http://localhost:5000/api/transactions";
 
+// Get the login token
+const getAuthHeaders = () => {
+  const token = localStorage.getItem("token");
+
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+};
+
 // Get all transactions
 export const getTransactions = async () => {
-  const response = await fetch(API_URL);
+  const response = await fetch(API_URL, {
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error("Unable to load transactions.");
+    throw new Error(data.message || "Unable to load transactions.");
   }
 
-  return response.json();
+  return data;
 };
 
 // Add or update a transaction
@@ -18,9 +32,7 @@ export const saveTransaction = async (transactionData, editingId) => {
     editingId ? `${API_URL}/${editingId}` : API_URL,
     {
       method: editingId ? "PUT" : "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: getAuthHeaders(),
       body: JSON.stringify(transactionData),
     }
   );
@@ -38,6 +50,7 @@ export const saveTransaction = async (transactionData, editingId) => {
 export const deleteTransaction = async (id) => {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
+    headers: getAuthHeaders(),
   });
 
   const data = await response.json();

@@ -165,6 +165,48 @@ footer span {
 }
 
 /* Existing heading color override */
-#h2 {
-  color: #202b28;
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.user-actions span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.user-actions button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #176b4d;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.user-actions button:hover {
+  background: #12583f;
+}
+
+@media (max-width: 680px) {
+  .user-actions {
+    gap: 8px;
+  }
+
+  .user-actions span {
+    font-size: 13px;
+  }
+
+  .user-actions button {
+    padding: 7px 11px;
+  }
 }

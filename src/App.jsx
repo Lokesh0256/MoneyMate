@@ -1,3 +1,7 @@
+import { useAuth } from "./context/AuthContext";
+import Login from "./features/auth/Login";
+import Register from "./features/auth/Register";
+import "./features/auth/Auth.css";
 
 import { useCallback, useEffect, useState } from "react";
 import "./App.css";
@@ -30,6 +34,10 @@ const createEmptyForm = () => ({
 
 function App() {
 
+  const { user, token, logout } = useAuth();
+
+  const [authMode, setAuthMode] = useState("login");
+
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -47,21 +55,27 @@ function App() {
   );
 
   const loadTransactions = useCallback(async () => {
-    try {
-      setError("");
+  try {
+    setLoading(true);
+    setError("");
 
-      const data = await getTransactions();
-      setTransactions(data);
-    } catch (err) {
-      setError(err.message || "Could not connect to the server.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    const data = await getTransactions();
+    setTransactions(data);
+  } catch (err) {
+    setError(err.message || "Could not connect to the server.");
+  } finally {
+    setLoading(false);
+  }
+}, [token]);
 
-  useEffect(() => {
+useEffect(() => {
+  if (token) {
     loadTransactions();
-  }, [loadTransactions]);
+  } else {
+    setTransactions([]);
+    setLoading(false);
+  }
+}, [token, loadTransactions]);
 
 
   const totalIncome = transactions
@@ -313,6 +327,14 @@ function App() {
     URL.revokeObjectURL(url);
   };
 
+  if (!token) {
+  return authMode === "login" ? (
+    <Login onSwitch={() => setAuthMode("register")} />
+  ) : (
+    <Register onSwitch={() => setAuthMode("login")} />
+  );
+}
+
   return (
     <div className="app-shell">
       <Sidebar />
@@ -320,6 +342,14 @@ function App() {
       <main className="main-content">
         <header className="topbar">
           <Header />
+
+          <div className="user-actions">
+            <span>Welcome, {user?.name}</span>
+
+            <button type="button" onClick={logout}>
+              Logout
+            </button>
+          </div>
         </header>
 
         {error && (
